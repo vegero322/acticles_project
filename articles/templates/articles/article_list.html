@@ -1,0 +1,27 @@
+{% extends 'articles/base.html' %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Список публикаций</h2>
+    <a href="{% url 'article_create' %}" class="btn btn-primary">+ Создать статью</a>
+</div>
+
+{% if articles %}
+    <div class="row">
+        {% for article in articles %}
+        <div class="col-md-6 mb-3">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">{{ article.title }}</h5>
+                    <p class="card-text text-muted small">Обновлено: {{ article.updated_at|date:"d.m.Y H:i" }}</p>
+                    <p class="card-text">{{ article.content|truncatewords:30 }}</p>
+                    <a href="{% url 'article_edit' article.id %}" class="btn btn-outline-secondary btn-sm">Редактировать</a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="alert alert-info">Статей пока нет. <a href="{% url 'article_create' %}">Создайте первую!</a></div>
+{% endif %}
+{% endblock %}
